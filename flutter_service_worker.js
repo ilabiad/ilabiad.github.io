@@ -3,14 +3,15 @@ const MANIFEST = 'flutter-app-manifest';
 const TEMP = 'flutter-temp-cache';
 const CACHE_NAME = 'flutter-app-cache';
 
-const RESOURCES = {"assets/AssetManifest.bin": "9564765fd583286819d26305bcc5957b",
-"assets/AssetManifest.bin.json": "d239bf800b56dca978388e3683623f17",
-"assets/AssetManifest.json": "ed385ea32ef29c0d95c129584c04ef22",
+const RESOURCES = {"assets/AssetManifest.bin": "06cd046e1d62bd0e1fa91ba9c26df1f4",
+"assets/AssetManifest.bin.json": "9ba1edbe65978e880034a8048394af31",
+"assets/AssetManifest.json": "0ca2157ae1102dd10600c45ac10ce1e4",
 "assets/assets/github_logo.png": "9bd4898cd85e659b3a12366dda5cbd0b",
 "assets/assets/linkedin_logo.png": "7aa7571e1b9d54e582179e065e451ab9",
 "assets/assets/my_picture_low_quality.png": "c53037797aa2c323ad71617e2eec8f53",
 "assets/assets/stable-diffusion-demo-2.webp": "7bf07e525d9a7103e877cb953177ed7d",
 "assets/assets/traditional_moroccan_zellige.jpg": "0c23fb99eec20c2767773e493c393ac1",
+"assets/assets/tumbleweed_128x128.png": "dd017c7bc769a3b7bc9d82caf2c0af30",
 "assets/FontManifest.json": "dc3d03800ccca4601324923c0b1d6d57",
 "assets/fonts/MaterialIcons-Regular.otf": "52cb7f346da16d5dd0ae1ea9f2861ecc",
 "assets/NOTICES": "a210a21d3303150606ca2520978fbcd9",
@@ -29,9 +30,9 @@ const RESOURCES = {"assets/AssetManifest.bin": "9564765fd583286819d26305bcc5957b
 "icons/Icon-512.png": "5ebd3a21837923fb1263258236535acd",
 "icons/Icon-maskable-192.png": "63017ab8bb86ed8bab39db4c9de082ed",
 "icons/Icon-maskable-512.png": "f66bbf281682b70340a77264cf4e8685",
-"index.html": "52630caabd57efb543c8d58349f1d783",
-"/": "52630caabd57efb543c8d58349f1d783",
-"main.dart.js": "8f06ddeb2a573f108380f58c69f42e43",
+"index.html": "28a1912e5d081c6921921a6af1e51f03",
+"/": "28a1912e5d081c6921921a6af1e51f03",
+"main.dart.js": "460c29ceeb3065b1baf1e4f6bb4578c0",
 "manifest.json": "6ebd4cf371c3ac2cf91e85f2e3b0ce52",
 "version.json": "eb9c6dda47bd0aaa850a957d94c0f486"};
 // The application shell files that are downloaded before a service worker can

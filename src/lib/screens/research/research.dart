@@ -5,6 +5,14 @@ import 'package:url_launcher/url_launcher.dart';
 class Research extends StatelessWidget {
   Research({super.key});
   final Uri lognormaltURL = Uri.parse("https://arxiv.org/abs/2409.15119v2");
+  final Uri likelihoodBasedRewardDesignsURL =
+      Uri.parse("https://arxiv.org/abs/2602.03979");
+  final Uri softTokensHardTruthsURL =
+      Uri.parse("https://arxiv.org/abs/2509.19170");
+  final Uri tuningWithoutpeekingURL =
+      Uri.parse("https://arxiv.org/pdf/2507.01752");
+  final Uri watermarkingAutoregressiveURL =
+      Uri.parse("https://arxiv.org/pdf/2506.16349");
   final Uri magentURL = Uri.parse("https://team.inria.fr/magnet/");
   final Uri mperrotURL = Uri.parse("https://mperrot.github.io/");
   final Uri blebarsURL = Uri.parse("https://batistelb.github.io/");
@@ -18,6 +26,8 @@ class Research extends StatelessWidget {
       Uri.parse("https://ilabiad.github.io/AI_Images_Detection.pdf");
   final Uri oTeytaudURL =
       Uri.parse("https://scholar.google.com/citations?user=xsCcLZ8AAAAJ&hl=en");
+  final Uri myGoogleScholarURI =
+      Uri.parse("https://scholar.google.com/citations?user=qIjP1WcAAAAJ&hl=en");
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +54,28 @@ class Research extends StatelessWidget {
                   style: Theme.of(context).textTheme.bodyMedium,
                   children: [
                 const TextSpan(
-                    text: "2024 : I've recently finished an internship at Meta"
+                    text:
+                        "2025 - Present: PhD at Fair Meta and Université Paris-Saclay."
+                        "A list of Publications can be found below or on my "),
+                TextSpan(
+                    text: "Google Scholar profile",
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodyMedium
+                        ?.copyWith(decoration: TextDecoration.underline),
+                    recognizer: TapGestureRecognizer()
+                      ..onTap = () => _launchUrl(myGoogleScholarURI)),
+                const TextSpan(text: ".")
+              ])),
+          const SizedBox(
+            height: 20,
+          ),
+          RichText(
+              text: TextSpan(
+                  style: Theme.of(context).textTheme.bodyMedium,
+                  children: [
+                const TextSpan(
+                    text: "2024 : Internship at Meta"
                         " FAIR in Paris under the supervision of "),
                 TextSpan(
                     text: "Olivier Teytaud",
@@ -87,7 +118,7 @@ class Research extends StatelessWidget {
                   style: Theme.of(context).textTheme.bodyMedium,
                   children: [
                 const TextSpan(
-                    text: "2023 : I've finished an internship at INRIA Lille"
+                    text: "2023 : Internship at INRIA Lille"
                         " in the "),
                 TextSpan(
                     text: "MAGNET team",
@@ -181,6 +212,60 @@ class Research extends StatelessWidget {
                   ?.copyWith(color: Colors.black),
             ),
           ),
+          RichText(
+            text: TextSpan(
+                text:
+                    "Likelihood-Based Reward Designs for General LLM Reasoning",
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyMedium
+                    ?.copyWith(decoration: TextDecoration.underline),
+                recognizer: TapGestureRecognizer()
+                  ..onTap = () => _launchUrl(likelihoodBasedRewardDesignsURL)),
+          ),
+          const SizedBox(
+            height: 20,
+          ),
+          RichText(
+            text: TextSpan(
+                text: "Soft tokens, hard truths",
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyMedium
+                    ?.copyWith(decoration: TextDecoration.underline),
+                recognizer: TapGestureRecognizer()
+                  ..onTap = () => _launchUrl(softTokensHardTruthsURL)),
+          ),
+          const SizedBox(
+            height: 20,
+          ),
+          RichText(
+            text: TextSpan(
+                text:
+                    "Tuning without Peeking: Provable Privacy and Generalization Bounds for LLM Post-Training",
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyMedium
+                    ?.copyWith(decoration: TextDecoration.underline),
+                recognizer: TapGestureRecognizer()
+                  ..onTap = () => _launchUrl(tuningWithoutpeekingURL)),
+          ),
+          const SizedBox(
+            height: 20,
+          ),
+          RichText(
+            text: TextSpan(
+                text: "Watermarking autoregressive image generation",
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyMedium
+                    ?.copyWith(decoration: TextDecoration.underline),
+                recognizer: TapGestureRecognizer()
+                  ..onTap = () => _launchUrl(watermarkingAutoregressiveURL)),
+          ),
+          const SizedBox(
+            height: 20,
+          ),
           const Text("My first (of many!) paper on arXiv :"),
           RichText(
             text: TextSpan(
@@ -201,9 +286,9 @@ class Research extends StatelessWidget {
     );
   }
 
-  Future<void> _launchUrl(Uri _url) async {
-    if (!await launchUrl(_url)) {
-      throw Exception('Could not launch $_url');
+  Future<void> _launchUrl(Uri url) async {
+    if (!await launchUrl(url)) {
+      throw Exception('Could not launch $url');
     }
   }
 }

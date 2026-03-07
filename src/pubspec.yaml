@@ -64,6 +64,7 @@ flutter:
     - assets/stable-diffusion-demo-2.webp
     - assets/github_logo.png
     - assets/linkedin_logo.png
+    - assets/tumbleweed_128x128.png
     - assets/my_picture_low_quality.png
     - assets/traditional_moroccan_zellige.jpg
   #   - images/a_dot_ham.jpeg

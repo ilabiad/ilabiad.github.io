@@ -9,6 +9,12 @@ class Home extends StatelessWidget {
       "https://programmes.polytechnique.edu/en/ingenieur-polytechnicien-program/ingenieur-polytechnicien-program");
   final Uri resumeURI = Uri.parse("https://ilabiad.github.io/resume.pdf");
   final Uri mvaURI = Uri.parse("https://www.master-mva.com/");
+  final Uri oTeytaudURL =
+      Uri.parse("https://scholar.google.com/citations?user=xsCcLZ8AAAAJ&hl=en");
+  final Uri jKempeURL = Uri.parse("https://cims.nyu.edu/~kempe/");
+  final Uri mKowalskiURL =
+      Uri.parse("https://hebergement.universite-paris-saclay.fr/mkowalski/");
+  final Uri mSchoenauerURL = Uri.parse("https://www.lri.fr/~marc/");
 
   @override
   Widget build(BuildContext context) {
@@ -31,27 +37,56 @@ class Home extends StatelessWidget {
             height: 20,
           ),
           RichText(
-              text: TextSpan(
-                  style: Theme.of(context).textTheme.bodyMedium,
-                  children: [
-                const TextSpan(
-                    text: "I am currently doing a master's degree M2 in "),
-                TextSpan(
-                    text: "mathematics, vision and Learning (MVA)",
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodyMedium
-                        ?.copyWith(decoration: TextDecoration.underline),
-                    recognizer: TapGestureRecognizer()
-                      ..onTap = () => _launchUrl(mvaURI)),
-                const TextSpan(text: " at ENS Paris-Saclay.\n"),
-              ])),
+            text: TextSpan(
+                style: Theme.of(context).textTheme.bodyMedium,
+                children: [
+                  const TextSpan(
+                      text: "I am currently a PhD student at FAIR Paris "
+                          "(Fundamental AI Research lab at Meta) and Université Paris-Saclay, "
+                          "advised by "),
+                  TextSpan(
+                      text: "Julia Kempe",
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodyMedium
+                          ?.copyWith(decoration: TextDecoration.underline),
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = () => _launchUrl(jKempeURL)),
+                  const TextSpan(text: ", "),
+                  TextSpan(
+                      text: "Matthieu Kowalski",
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodyMedium
+                          ?.copyWith(decoration: TextDecoration.underline),
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = () => _launchUrl(mKowalskiURL)),
+                  const TextSpan(text: " and "),
+                  TextSpan(
+                      text: "Marc Schoenauer",
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodyMedium
+                          ?.copyWith(decoration: TextDecoration.underline),
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = () => _launchUrl(mSchoenauerURL)),
+                  const TextSpan(text: ", and previously by "),
+                  TextSpan(
+                      text: "Olivier Teytaud",
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodyMedium
+                          ?.copyWith(decoration: TextDecoration.underline),
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = () => _launchUrl(oTeytaudURL)),
+                  const TextSpan(text: "."),
+                ]),
+          ),
           RichText(
               text: TextSpan(
                   style: Theme.of(context).textTheme.bodyMedium,
                   children: [
-                const TextSpan(
-                    text: "I recently obtained my engineering degree from "),
+                const TextSpan(text: "I obtained my engineering degree from "),
                 TextSpan(
                     text: "Ecole Polytechnique",
                     style: Theme.of(context)
@@ -61,10 +96,27 @@ class Home extends StatelessWidget {
                     recognizer: TapGestureRecognizer()
                       ..onTap = () => _launchUrl(polytechnicienProgramURL)),
                 const TextSpan(
-                    text: " where I was majoring in applied mathematics.\n"),
+                    text: " where I majored in applied mathematics."),
               ])),
-          const Text("I am looking to pursue a PhD, in"
-              " Machine Learning or a related field.\n\n"),
+          RichText(
+              text: TextSpan(
+                  style: Theme.of(context).textTheme.bodyMedium,
+                  children: [
+                const TextSpan(
+                    text:
+                        "I also hold a Master's degree from École Normale Supérieure Paris-Saclay"
+                        " where I studied "),
+                TextSpan(
+                  text: "Mathematics for vision and learning (MVA)",
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyMedium
+                      ?.copyWith(decoration: TextDecoration.underline),
+                  recognizer: TapGestureRecognizer()
+                    ..onTap = () => _launchUrl(mvaURI),
+                ),
+                const TextSpan(text: ".\n")
+              ])),
           RichText(
               text: TextSpan(
                   style: Theme.of(context).textTheme.bodyMedium,
@@ -116,6 +168,11 @@ class Home extends StatelessWidget {
                     const Padding(
                       padding: EdgeInsets.all(8.0),
                       child: Text(
+                          "2025 - Present: PhD student at FAIR, Université Paris-Saclay"),
+                    ),
+                    const Padding(
+                      padding: EdgeInsets.all(8.0),
+                      child: Text(
                           "2023 - 2024: ENS Paris-Saclay, Master M2 Mathematics, Vision, Learning (MVA)"),
                     ),
                     const Padding(
@@ -123,11 +180,6 @@ class Home extends StatelessWidget {
                       child: Text(
                           "2020 - 2024: Ecole Polytechnique, Engineering degree (specialization in Applied Mathematics)"),
                     ),
-                    const Padding(
-                      padding: EdgeInsets.all(8.0),
-                      child: Text(
-                          "2018 - 2020: Lycée d'Excellence de Bneguerir (Lydex), CPGE MPSI - MP*"),
-                    )
                   ],
                 ),
               ),
@@ -171,9 +223,9 @@ class Home extends StatelessWidget {
     );
   }
 
-  Future<void> _launchUrl(Uri _url) async {
-    if (!await launchUrl(_url)) {
-      throw Exception('Could not launch $_url');
+  Future<void> _launchUrl(Uri url) async {
+    if (!await launchUrl(url)) {
+      throw Exception('Could not launch $url');
     }
   }
 }

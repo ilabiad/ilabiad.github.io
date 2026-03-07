@@ -173,9 +173,11 @@ class _MyHomePageState extends State<MyHomePage>
                   Container(
                     padding: const EdgeInsets.all(20),
                     width: isMobile ? size.width : size.width * 0.7,
-                    child: IndexedStack(
-                        index: _currentIndex,
-                        children: [Home(), Research(), Projects()]),
+                    child: IndexedStack(index: _currentIndex, children: [
+                      Home(),
+                      Research(),
+                      Projects(isMobile: isMobile)
+                    ]),
                   )
                 ],
               )
