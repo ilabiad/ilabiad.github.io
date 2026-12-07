@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter/services.dart';
 import 'dart:convert';
@@ -133,6 +133,9 @@ class ImageAndContact extends StatelessWidget {
   final String linkedinImagePath = "assets/linkedin_logo.png";
   final Uri _linkedinURL =
       Uri.parse("https://www.linkedin.com/in/ismail-labiad-130287214/");
+  final String scholarImagePath = "assets/google_scholar_logo.png";
+  final Uri _scholarURL =
+      Uri.parse("https://scholar.google.com/citations?user=qIjP1WcAAAAJ&hl=en");
   final String email = "Ag4WGg4XDBAfBB0HJR4DDh0fQRAKDg==";
   final String secretkey = "notsosecretkey";
   final double iconWidth = 20;
@@ -173,15 +176,14 @@ class ImageAndContact extends StatelessWidget {
                 ),
                 Padding(padding: EdgeInsets.only(left: iconWidth * 0.2)),
                 InkWell(
-                    onTap: () => Clipboard.setData(
-                                ClipboardData(text: decrypt(email, secretkey)))
-                            .then((_) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                  duration: Duration(seconds: 2),
-                                  content: Text(
-                                      "Email address copied to clipboard")));
-                        }),
+                    onTap: () async {
+                      await Clipboard.setData(
+                          ClipboardData(text: decrypt(email, secretkey)));
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                          duration: Duration(seconds: 2),
+                          content: Text("Email address copied to clipboard")));
+                    },
                     child: const Text("email"))
               ],
             ),
@@ -220,6 +222,22 @@ class ImageAndContact extends StatelessWidget {
             const SizedBox(
               height: 10,
             ),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(
+                    width: iconWidth,
+                    height: iconHeight,
+                    child: Image(image: AssetImage(scholarImagePath))),
+                Padding(padding: EdgeInsets.only(left: iconWidth * 0.2)),
+                InkWell(
+                    onTap: () => _launchUrl(_scholarURL),
+                    child: const Text("Scholar"))
+              ],
+            ),
+            const SizedBox(
+              height: 10,
+            ),
           ],
         )
       ],
@@ -250,9 +268,9 @@ class ImageAndContact extends StatelessWidget {
     return base64.encode(encryptedBytes);
   }
 
-  Future<void> _launchUrl(Uri _url) async {
-    if (!await launchUrl(_url)) {
-      throw Exception('Could not launch $_url');
+  Future<void> _launchUrl(Uri url) async {
+    if (!await launchUrl(url)) {
+      throw Exception('Could not launch $url');
     }
   }
 }

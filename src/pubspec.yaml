@@ -19,7 +19,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: '>=2.19.6 <3.0.0'
+  sdk: '>=3.0.0 <4.0.0'
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -37,6 +37,7 @@ dependencies:
   cupertino_icons: ^1.0.2
   url_launcher: ^6.1.11
 
+  material_ui: any
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -61,9 +62,11 @@ flutter:
 
   # To add assets to your application, add an assets section, like this:
   assets:
+    - assets/content/
     - assets/stable-diffusion-demo-2.webp
     - assets/github_logo.png
     - assets/linkedin_logo.png
+    - assets/google_scholar_logo.png
     - assets/tumbleweed_128x128.png
     - assets/my_picture_low_quality.png
     - assets/traditional_moroccan_zellige.jpg

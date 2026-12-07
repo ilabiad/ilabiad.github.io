@@ -1,14 +1,17 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 // import 'package:flutter/rendering.dart';
 
 import 'screens/home/home.dart';
 import 'screens/projects/projects.dart';
 import 'screens/research/research.dart';
 import 'homescreenwidgets.dart';
+import 'markdown/content_loader.dart';
 
 import 'dart:math';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await ContentLoader.preloadAll();
   runApp(const MyApp());
 }
 
@@ -79,14 +82,21 @@ class _MyHomePageState extends State<MyHomePage>
     bool isMobile = size.width < 450;
     if (isMobile) {
       return Listener(
-        onPointerDown: (details) => _changeRadius(initRadius),
+        onPointerDown: (details) {
+          _updateLocation(details, size);
+          _changeRadius(initRadius);
+        },
         onPointerMove: (details) => _updateLocation(details, size),
         onPointerUp: (details) => _changeRadius(0),
+        onPointerCancel: (details) => _changeRadius(0),
         child: app(isMobile),
       );
     } else {
       return MouseRegion(
-        onEnter: (event) => _changeRadius(initRadius),
+        onEnter: (event) {
+          _updateLocation(event, size);
+          _changeRadius(initRadius);
+        },
         onExit: (event) => _changeRadius(0),
         onHover: (details) => _updateLocation(details, size),
         child: app(isMobile),
@@ -174,8 +184,8 @@ class _MyHomePageState extends State<MyHomePage>
                     padding: const EdgeInsets.all(20),
                     width: isMobile ? size.width : size.width * 0.7,
                     child: IndexedStack(index: _currentIndex, children: [
-                      Home(),
-                      Research(),
+                      const Home(),
+                      const Research(),
                       Projects(isMobile: isMobile)
                     ]),
                   )
